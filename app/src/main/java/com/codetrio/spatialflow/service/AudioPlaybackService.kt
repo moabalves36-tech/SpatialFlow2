@@ -1287,6 +1287,9 @@ class AudioPlaybackService : MediaSessionService() {
             }
             Log.i("MEDIA_CHANGE", "reason=$reason index=${player.currentMediaItemIndex} id=${mediaItem?.mediaId}")
             com.codetrio.spatialflow.util.ConsoleLogger.player("Track Transition: reason=$reason index=${player.currentMediaItemIndex} id=${mediaItem?.mediaId}")
+            try {
+                com.codetrio.spatialflow.service.icecast.IcecastStreamManager.notifyTrackChanged(applicationContext, mediaItem)
+            } catch (_: Throwable) { }
             streamRetryAttempts.clear()
             watchdogRetryAttempts.clear()
             setPlaybackErrorState(null)

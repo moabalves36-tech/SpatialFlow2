@@ -76,6 +76,7 @@ import androidx.compose.material.icons.rounded.Opacity
 import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PlayCircle
+import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.SettingsBackupRestore
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.Vibration
@@ -2626,6 +2627,19 @@ fun NavGraphBuilder.settingsGraph(navController: androidx.navigation.NavControll
             navController = navController
         )
     }
+
+    composableWithBlur(
+        route = SettingsRoute.IcecastSettings.route,
+        enterTransition = enterAnim,
+        exitTransition = exitAnim,
+        popEnterTransition = popEnterAnim,
+        popExitTransition = popExitAnim,
+        enableBlur = false
+    ) {
+        com.codetrio.spatialflow.ui.settings.icecast.IcecastSettingsScreen(
+            navController = navController
+        )
+    }
 }
 
 
@@ -2686,6 +2700,7 @@ sealed class SettingsRoute(val route: String) {
     object TelegramBotChat : SettingsRoute("telegram_bot_chat/{botId}")
     object DiscordSettings : SettingsRoute("discord_settings")
     object CheckProviders : SettingsRoute("check_providers")
+    object IcecastSettings : SettingsRoute("icecast_settings")
 }
 
 internal enum class SettingsCategoryPalette {
@@ -2717,6 +2732,14 @@ internal val SETTINGS_MAIN_CATEGORIES = listOf(
         icon = Icons.Rounded.PlayCircle,
         route = SettingsRoute.Playback.route,
         palette = SettingsCategoryPalette.SECONDARY
+    ),
+    SettingsMainCategory(
+        key = "icecast_radio",
+        title = "Icecast Radio",
+        subtitle = "Stream metadata & cover art to Icecast / tools.zeno.fm",
+        icon = Icons.Rounded.Radio,
+        route = SettingsRoute.IcecastSettings.route,
+        palette = SettingsCategoryPalette.PRIMARY
     ),
     SettingsMainCategory(
         key = "music_management",
